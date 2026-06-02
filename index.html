@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Books & Friends</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo">B&F</div>
+        <div>
+          <h1>Books & Friends</h1>
+          <p>Read together, track progress, and discuss every chapter.</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it Works</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="button button-primary" href="#get-started">Get Started</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h2>Create shared reading sessions and stay connected with your book club.</h2>
+          <p>Books & Friends makes it easy for members to join a reading session, update chapter progress, chat in one thread, react to comments, and keep every discussion in one place.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#get-started">Launch the Web App</a>
+            <a class="button button-secondary" href="#features">Learn More</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="card-header">Session Activity</div>
+          <ul>
+            <li><strong>Jane</strong> completed Chapter 3 of The Alchemist</li>
+            <li><strong>Leo</strong> replied to a discussion comment</li>
+            <li><strong>Ava</strong> reacted to a comment with a heart</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="auth" class="section section-auth">
+      <div class="container auth-grid">
+        <div class="auth-panel">
+          <h3>Connect with Supabase</h3>
+          <p>Use Supabase for registration and authentication. Replace the placeholder values in <code>app.js</code> with your Supabase project URL and anon key.</p>
+          <form id="sign-up-form" class="auth-form">
+            <h4>Sign Up</h4>
+            <label>
+              Email
+              <input type="email" name="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              Password
+              <input type="password" name="password" placeholder="Create a password" required />
+            </label>
+            <button class="button button-primary" type="submit">Sign Up</button>
+          </form>
+          <form id="sign-in-form" class="auth-form">
+            <h4>Sign In</h4>
+            <label>
+              Email
+              <input type="email" name="email" placeholder="you@example.com" required />
+            </label>
+            <label>
+              Password
+              <input type="password" name="password" placeholder="Your password" required />
+            </label>
+            <button class="button button-secondary" type="submit">Sign In</button>
+          </form>
+          <div id="auth-status" class="auth-status">Status messages appear here.</div>
+          <button id="sign-out-button" class="button button-secondary hidden" type="button">Sign Out</button>
+        </div>
+        <div class="auth-panel auth-info">
+          <div id="user-info">
+            <p>You are not signed in yet.</p>
+          </div>
+          <div class="auth-note">
+            <p>Once connected, the app can be extended to create sessions, manage book chapters, track progress, and sync comments in real time.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="app" class="section section-app hidden">
+      <div class="container app-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Your Reading Sessions</h3>
+            <p>Create sessions, add chapters, then join and discuss.</p>
+          </div>
+          <form id="create-session-form" class="session-form">
+            <h4>Create a Session</h4>
+            <label>
+              Session name
+              <input type="text" name="sessionName" placeholder="March Book Club" required />
+            </label>
+            <label>
+              Book title
+              <input type="text" name="bookTitle" placeholder="The Alchemist" required />
+            </label>
+            <label>
+              Author
+              <input type="text" name="bookAuthor" placeholder="Paulo Coelho" required />
+            </label>
+            <label>
+              Chapters (comma-separated)
+              <textarea name="chapterList" placeholder="Chapter 1, Chapter 2, Chapter 3" required></textarea>
+            </label>
+            <button class="button button-primary" type="submit">Add Session</button>
+          </form>
+
+          <div class="session-list-card">
+            <h4>Available Sessions</h4>
+            <div id="sessions-list" class="session-list">Loading sessions…</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div id="session-details" class="session-details">
+            <p>Select a session to view chapters, comments, and reactions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section section-features">
+      <div class="container">
+        <h3>Core Features</h3>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h4>Session Creation</h4>
+            <p>Create reading sessions with book title, author, chapters, cover image, and details.</p>
+          </article>
+          <article class="feature-card">
+            <h4>Chapter Progress</h4>
+            <p>Track progress by chapter and see how the group is moving through the book.</p>
+          </article>
+          <article class="feature-card">
+            <h4>Discussion Thread</h4>
+            <p>Discuss each session in a single thread and keep conversations focused.</p>
+          </article>
+          <article class="feature-card">
+            <h4>Reactions & Notifications</h4>
+            <p>React to comments and receive push notifications for updates.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="section section-steps">
+      <div class="container">
+        <h3>How It Works</h3>
+        <div class="step-grid">
+          <div class="step">
+            <div class="step-number">1</div>
+            <h4>Sign Up</h4>
+            <p>Create an account, pick an avatar, and join the community.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <h4>Start a Session</h4>
+            <p>Submit a book with chapters and invite other members to join.</p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <h4>Read Together</h4>
+            <p>Update your chapter progress, comment, and react on the go.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="get-started" class="section section-cta">
+      <div class="container cta-card">
+        <h3>Ready to build your first reading session?</h3>
+        <p>Start with the web app and invite friends to read with you chapter by chapter.</p>
+        <a class="button button-primary" href="#">Start Building</a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="container footer-inner">
+      <p>Books & Friends | Web App first launch</p>
+      <p>Built for shared reading, progress tracking, and book discussion.</p>
+    </div>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
